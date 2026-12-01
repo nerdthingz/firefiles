@@ -1,0 +1,34 @@
+{
+  "segments": [
+    {
+      "speaker": "Priya Nair",
+      "start_time": 0,
+      "end_time": 16,
+      "text": "Let's kick off the sprint retrospective. What went smoothly during the Fireflies workspace build?"
+    },
+    {
+      "speaker": "Dev Patel",
+      "start_time": 16,
+      "end_time": 34,
+      "text": "Separating regex transcript parsing from the TF-IDF keyword extractor made debugging fast and kept every module simple."
+    },
+    {
+      "speaker": "Jordan Lee",
+      "start_time": 34,
+      "end_time": 52,
+      "text": "The split-pane meeting detail layout and persistent SQLite action items worked on the first integration pass."
+    },
+    {
+      "speaker": "Priya Nair",
+      "start_time": 52,
+      "end_time": 70,
+      "text": "For next sprint, let's improve mobile responsiveness on the transcript drawer. Dev will add automated parser tests by Wednesday."
+    },
+    {
+      "speaker": "Dev Patel",
+      "start_time": 70,
+      "end_time": 86,
+      "text": "I will prepare the Render and Vercel environment guide tomorrow so deployment takes five minutes."
+    }
+  ]
+}

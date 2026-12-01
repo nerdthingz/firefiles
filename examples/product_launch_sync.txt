@@ -1,0 +1,6 @@
+[00:00:05] Maya Lin: Thanks everyone for joining the Q1 launch readiness sync. Today we need to lock down our onboarding checklist and API rate limits.
+[00:00:19] Carlos Mendez: On the backend side, rate limiting and webhook retries are tested in staging. I will update the deployment guide by Thursday.
+[00:00:34] Hannah Brooks: Great! Design finished the empty-state illustrations for the meetings library and dark mode toggle. We need to verify mobile spacing tomorrow.
+[00:00:51] Maya Lin: Let's make sure the sample transcript export supports both Markdown and plain text. Carlos, can you also schedule a load test next week?
+[00:01:08] Carlos Mendez: Yes, I will schedule the load test for Tuesday morning and share the latency report in Slack.
+[00:01:22] Hannah Brooks: I will send the updated Figma links to engineering before end of day.
