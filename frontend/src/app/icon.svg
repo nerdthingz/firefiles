@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+  <defs>
+    <linearGradient id="ffTopLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9C4DE2" />
+      <stop offset="100%" stop-color="#C63BA2" />
+    </linearGradient>
+    <linearGradient id="ffWing" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C63BA2" />
+      <stop offset="100%" stop-color="#EB2B7E" />
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="10" fill="#0C0826" />
+  <rect x="8" y="7" width="6.5" height="7" fill="url(#ffTopLeft)" />
+  <path d="M16 7 H21.5 A6.5 7 0 0 1 28 14 H16 Z" fill="url(#ffWing)" />
+  <path d="M8 15.5 H14.5 V29 A6.5 6.5 0 0 1 8 22.5 Z" fill="url(#ffWing)" />
+  <rect x="16" y="15.5" width="6.5" height="6.5" fill="#F43184" />
+</svg>

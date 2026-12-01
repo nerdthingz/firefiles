@@ -12,12 +12,12 @@ const config: Config = {
     extend: {
       colors: {
         fireflies: {
-          50: "#F7F3FF",
-          100: "#EDE4FF",
-          200: "#D7C5FF",
-          500: "#8B46FF",
-          600: "#7133F5",
-          700: "#5A22D4",
+          50: "#F7F5FC",
+          100: "#EDE9F8",
+          200: "#D7CFF2",
+          500: "#7E67D8",
+          600: "#6348C4",
+          700: "#4F36A8",
           pink: "#E82A73",
         },
       },

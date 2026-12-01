@@ -125,7 +125,7 @@ export default function MeetingsLibraryPage() {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent("fireflies:open-new-meeting"))}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E82A73] to-[#7133F5] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E82A73] to-[#6348C4] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
         >
           <Plus className="h-4 w-4" />
           New / Upload Meeting

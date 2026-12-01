@@ -16,7 +16,6 @@ import {
   Bot,
   FolderKanban,
   Menu,
-  Mic,
   Moon,
   Plus,
   Plug,
@@ -41,6 +40,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [logoImgFailed, setLogoImgFailed] = useState(false);
 
   // Global cross-meeting search state
   const [globalQuery, setGlobalQuery] = useState("");
@@ -110,16 +110,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div>
         {/* Fireflies Brand Header */}
         <Link href="/" className="mb-6 flex items-center gap-2.5 px-2" onClick={() => setMobileOpen(false)}>
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#E82A73] via-[#A934E0] to-[#7133F5] text-white shadow-sm">
-            <Mic className="h-4 w-4" />
-          </div>
-          <div>
-            <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
+          {!logoImgFailed ? (
+            // Uses local PNG when present; falls back cleanly to matching SVG if PNG is gitignored in deploy
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src="/fireflies-logo.png"
+              alt="Fireflies.ai logo"
+              onError={() => setLogoImgFailed(true)}
+              className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm"
+            />
+          ) : (
+            <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0 rounded-xl shadow-sm" aria-hidden="true">
+              <defs>
+                <linearGradient id="ffTopLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#9C4DE2" />
+                  <stop offset="100%" stopColor="#C63BA2" />
+                </linearGradient>
+                <linearGradient id="ffWing" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#C63BA2" />
+                  <stop offset="100%" stopColor="#EB2B7E" />
+                </linearGradient>
+              </defs>
+              <rect width="36" height="36" rx="10" fill="#0C0826" />
+              <rect x="8" y="7" width="6.5" height="7" fill="url(#ffTopLeft)" />
+              <path d="M16 7 H21.5 A6.5 7 0 0 1 28 14 H16 Z" fill="url(#ffWing)" />
+              <path d="M8 15.5 H14.5 V29 A6.5 6.5 0 0 1 8 22.5 Z" fill="url(#ffWing)" />
+              <rect x="16" y="15.5" width="6.5" height="6.5" fill="#F43184" />
+            </svg>
+          )}
+          <div className="flex items-baseline">
+            <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
               fireflies
             </span>
-            <span className="ml-1 rounded bg-pink-50 px-1.5 py-0.5 text-[10px] font-semibold text-[#E82A73] dark:bg-[#E82A73]/20 dark:text-pink-300">
-              AI
-            </span>
+            <span className="text-sm font-bold text-[#E82A73]">.ai</span>
           </div>
         </Link>
 
@@ -130,7 +153,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             setMobileOpen(false);
             setModalOpen(true);
           }}
-          className="mb-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E82A73] to-[#7133F5] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
+          className="mb-6 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#E82A73] to-[#6348C4] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-95"
         >
           <Plus className="h-4 w-4" />
           New / Upload Meeting

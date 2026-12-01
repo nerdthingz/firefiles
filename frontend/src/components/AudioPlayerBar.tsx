@@ -94,7 +94,7 @@ export function AudioPlayerBar({
           <button
             type="button"
             onClick={onTogglePlay}
-            className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#E82A73] to-[#7133F5] text-white shadow-sm transition hover:opacity-95"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#E82A73] to-[#6348C4] text-white shadow-sm transition hover:opacity-95"
             aria-label={isPlaying ? "Pause meeting audio" : "Play meeting audio"}
           >
             {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="ml-0.5 h-4 w-4" />}
@@ -119,7 +119,7 @@ export function AudioPlayerBar({
           <div className="relative flex flex-1 items-center">
             <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#E82A73] to-[#7133F5] transition-all duration-75"
+                className="h-full rounded-full bg-gradient-to-r from-[#E82A73] to-[#6348C4] transition-all duration-75"
                 style={{ width: `${progressPct}%` }}
               />
             </div>
