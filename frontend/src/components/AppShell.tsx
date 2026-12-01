@@ -8,7 +8,7 @@
  * - NewMeetingModal.tsx (opens from sidebar CTA and navigates to newly created meeting)
  */
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -31,6 +31,51 @@ import { formatTimestamp } from "@/lib/format";
 import type { GlobalSearchHit, MeetingDetail } from "@/types/meeting";
 import { NewMeetingModal } from "./NewMeetingModal";
 import { useTheme } from "./ThemeProvider";
+
+function FirefliesLogoMark({
+  className = "h-9 w-9",
+  roundedClass = "rounded-xl",
+  failed,
+  onFail,
+}: {
+  className?: string;
+  roundedClass?: string;
+  failed: boolean;
+  onFail: () => void;
+}) {
+  const uid = useId();
+  if (!failed) {
+    return (
+      // Uses official Fireflies logo PNG; falls back to matching 4-piece SVG if missing
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src="/fireflies-logo.png"
+        alt="Fireflies.ai logo"
+        onError={onFail}
+        className={`${className} ${roundedClass} shrink-0 object-cover shadow-sm`}
+      />
+    );
+  }
+  return (
+    <svg viewBox="0 0 36 36" className={`${className} ${roundedClass} shrink-0 shadow-sm`} aria-hidden="true">
+      <defs>
+        <linearGradient id={`${uid}-tl`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#9C4DE2" />
+          <stop offset="100%" stopColor="#C63BA2" />
+        </linearGradient>
+        <linearGradient id={`${uid}-wing`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#C63BA2" />
+          <stop offset="100%" stopColor="#EB2B7E" />
+        </linearGradient>
+      </defs>
+      <rect width="36" height="36" rx="10" fill="#0C0826" />
+      <rect x="8" y="7" width="6.5" height="7" fill={`url(#${uid}-tl)`} />
+      <path d="M16 7 H21.5 A6.5 7 0 0 1 28 14 H16 Z" fill={`url(#${uid}-wing)`} />
+      <path d="M8 15.5 H14.5 V29 A6.5 6.5 0 0 1 8 22.5 Z" fill={`url(#${uid}-wing)`} />
+      <rect x="16" y="15.5" width="6.5" height="6.5" fill="#F43184" />
+    </svg>
+  );
+}
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -110,34 +155,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div>
         {/* Fireflies Brand Header */}
         <Link href="/" className="mb-6 flex items-center gap-2.5 px-2" onClick={() => setMobileOpen(false)}>
-          {!logoImgFailed ? (
-            // Uses local PNG when present; falls back cleanly to matching SVG if PNG is gitignored in deploy
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src="/fireflies-logo.png"
-              alt="Fireflies.ai logo"
-              onError={() => setLogoImgFailed(true)}
-              className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm"
-            />
-          ) : (
-            <svg viewBox="0 0 36 36" className="h-9 w-9 shrink-0 rounded-xl shadow-sm" aria-hidden="true">
-              <defs>
-                <linearGradient id="ffTopLeft" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#9C4DE2" />
-                  <stop offset="100%" stopColor="#C63BA2" />
-                </linearGradient>
-                <linearGradient id="ffWing" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#C63BA2" />
-                  <stop offset="100%" stopColor="#EB2B7E" />
-                </linearGradient>
-              </defs>
-              <rect width="36" height="36" rx="10" fill="#0C0826" />
-              <rect x="8" y="7" width="6.5" height="7" fill="url(#ffTopLeft)" />
-              <path d="M16 7 H21.5 A6.5 7 0 0 1 28 14 H16 Z" fill="url(#ffWing)" />
-              <path d="M8 15.5 H14.5 V29 A6.5 6.5 0 0 1 8 22.5 Z" fill="url(#ffWing)" />
-              <rect x="16" y="15.5" width="6.5" height="6.5" fill="#F43184" />
-            </svg>
-          )}
+          <FirefliesLogoMark
+            className="h-9 w-9"
+            roundedClass="rounded-xl"
+            failed={logoImgFailed}
+            onFail={() => setLogoImgFailed(true)}
+          />
           <div className="flex items-baseline">
             <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
               fireflies
@@ -205,15 +228,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           href="/coming-soon?tab=settings"
           className="flex items-center gap-2.5 rounded-xl border border-slate-200 p-2.5 transition hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50"
         >
-          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-fireflies-600 text-xs font-bold text-white">
-            AR
-          </div>
+          <FirefliesLogoMark
+            className="h-7 w-7"
+            roundedClass="rounded-lg"
+            failed={logoImgFailed}
+            onFail={() => setLogoImgFailed(true)}
+          />
           <div className="min-w-0 flex-1">
             <p className="truncate text-xs font-semibold text-slate-900 dark:text-white">
-              Alex Rivera
+              Upcoming
             </p>
             <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-              alex@acme.dev
+              Coming soon
             </p>
           </div>
         </Link>

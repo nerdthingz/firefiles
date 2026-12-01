@@ -72,8 +72,8 @@ function ComingSoonContent() {
             icon: CalendarCheck,
           },
           {
-            title: "Default Workspace Profile",
-            desc: "Signed in as Alex Rivera (alex@acme.dev) · Standard Tier.",
+            title: "Workspace Profile & Auth",
+            desc: "Upcoming — user login, email sync, and profile settings.",
             icon: tab === "settings" ? Settings : ShieldCheck,
           },
         ].map((card) => {
